@@ -200,14 +200,21 @@ const ZW = (() => {
   }
 
   // ---------- text / topics ----------
-  const STOP = new Set(`a an the and or but nor of in on at to for from by with without within into onto over under about across after
+  /*const STOP = new Set(`a an the and or but nor of in on at to for from by with without within into onto over under about across after
     before between through during against among toward towards via vs versus as is are was were be been being do does did can could
     should would may might must will shall not no yes it its this that these those there their they them we our you your he she his
     her i me my than then so such also more most less least very how what when where which who whom why while whether if
     new using use used toward based study studies analysis approach approaches evidence effect effects role results result
     review systematic toward case paper towards investigation investigating examining exploring understanding implications
     perspective perspectives framework introduction chapter part vol volume edition one two three first second among non
-    meta does predict future longitudinal measuring rethinking hidden costs meets matters predictor large-scale`.split(/\s+/));
+    meta does predict future longitudinal measuring rethinking hidden costs meets matters predictor large-scale`.split(/\s+/));*/
+  //YJ 
+  // I wanted to support more languages, I don't want a string of stopwords, because it's hard to manage, imho
+  const STOP_CSV = /*STOPWORDS_CSV*/null ?? (typeof module !== 'undefined'
+  ? require('fs').readFileSync(require('path').join(__dirname, 'stopwords.csv'), 'utf8') : '');
+  const STOP_LANGS = ['en', 'de', 'fr'];   
+  const STOP = parseStopwords(STOP_CSV);
+  
   const tokenize = s => String(s || '').toLowerCase().replace(/[’']s\b/g, '').replace(/[’']/g, '').replace(/[^\p{L}\p{N}\-]+/gu, ' ')
     .split(/\s+/).map(w => w.replace(/^-+|-+$/g, '')).filter(Boolean);
 
